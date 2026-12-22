@@ -56,6 +56,19 @@ To sustain our **`+5.50 pp`** OTP D15 gain (`86.90%`) and **`AED 12.25M`** annua
 | **3. Digital Self-Service IRROPS Re-Accommodation & Vouchering Engine** | **All Piers (`Pier A–D`)** (`53,400` annual disrupted guests; `94.19%` current SLA compliance) | Push one-click mobile rebooking, automated hotel/meal e-vouchers, and alliance interline protection within `15 minutes` of a predicted D15 breach—before guests queue at transfer desks. | Push Guest Recovery SLA compliance from `94.19%` to **`>= 97.00%`** while lowering per-guest recovery handling cost by **`18%`**. |
 | **4. Wave-Synchronized Standby Crew & Ground Equipment Pools** | **Pier A & Pier B** High-Frequency Narrowbody Banks (`IATA 31/32` & `IATA 61/63` — `~189K` combined delay mins) | Pre-stage dedicated rapid-response ground handling teams and hot-standby cockpit/cabin reserve crews aligned strictly to peak seasonal bank wave schedules rather than static shift rosters. | Reduce `IATA 31/32` turnaround overruns by **`25%`** and curb peak-season crew repositioning spend by **`AED 1.80M`**. |
 
+---
+---
+
+## 4. Model Sensitivity Ranges & Calibration Bounds
+
+Because operational telemetry in this suite is deterministically calibrated to validate end-to-end SQL, UAT, and Power BI reconciliation parity (`two-decimal` precision across layers), executive decision-makers should interpret point benchmarks within operational sensitivity bands under varying peak-bank disruption loads (`Jan`, `Jul`, `Aug`, `Nov`, `Dec`) and airspace flow constraints:
+
+| Performance Lever | Conservative Bound (High Peak Disruption) | Base Calibrated Case (Reconciled SQL/BI) | Optimistic Bound (Full A-CDM Adoption) |
+| :--- | :---: | :---: | :---: |
+| **FY 2026 Hub OTP D15 Lift** | `+3.80 pp` (`85.20%`) | **`+5.50 pp` (`86.90%`)** | `+6.80 pp` (`88.20%`) |
+| **Avg Turnaround Variance Compression** | `-4.80 mins` (`+3.60 mins`) | **`-6.30 mins` (`+2.10 mins`)** | `-7.10 mins` (`+1.30 mins`) |
+| **Cumulative 2-Year Cost Avoidance** | `AED 14.20M` | **`AED 18.45M`** | `AED 21.60M` |
+| **FY 2026 Guest Recovery SLA Compliance** | `90.50%` | **`94.19%`** | `96.80%` |
 
 ---
 
