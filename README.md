@@ -1,6 +1,10 @@
 # AeroPulse AUH: Hub Operations & Guest Recovery BI Suite
 
-An end-to-end **Aviation Hub Operations & Irregular Operations (IRROPS) Business Intelligence Suite** modeled for **Zayed International Airport (AUH)**. Built with a zero-dependency Python ETL engine, an ANSI-compliant relational SQLite Star Schema warehouse, automated UAT reconciliation, and an executive Full HD (`1920 x 1080`) Power BI dashboard.
+An end-to-end **Aviation Hub Operations & Irregular Operations (IRROPS) Business Intelligence Suite** modeled for **Zayed International Airport (AUH)**. Built with a zero-dependency Python ETL engine, an ANSI-compliant relational SQLite Star Schema warehouse, automated UAT reconciliation, an executive Full HD (`1920 x 1080`) Power BI dashboard, and a live interactive GitHub Pages web suite.
+
+> **Live Interactive Web Dashboard:** [**Click Here to Launch AeroPulse AUH Live BI Suite**](https://github.io) *(Interactive Fiscal Year, Terminal Pier & Fleet Category slicers powered by `aeropulse_auh.db`)*
+
+![AeroPulse AUH Executive Dashboard Preview](docs/dashboard_preview.png)
 
 ---
 
@@ -53,21 +57,28 @@ An end-to-end **Aviation Hub Operations & Irregular Operations (IRROPS) Business
 ```text
 aeropulse-auh-operations-bi/
 ├── data/
-│   └── processed/                  # Generated Star Schema CSVs & SQLite warehouse (aeropulse_auh.db)
+│   └── processed/                      # Generated Star Schema CSVs & SQLite warehouse (aeropulse_auh.db)
 ├── docs/
-│   └── Executive_Insights_Briefing.md  # Boardroom findings & FY 2027 A-CDM strategic roadmap
+│   ├── dashboard_data.js               # Aggregated telemetry payload powering index.html
+│   ├── dashboard_preview.png           # Full HD executive dashboard preview screenshot
+│   ├── Executive_Insights_Briefing.md  # Boardroom findings & FY 2027 A-CDM strategic roadmap
+│   └── UI_Layout_Specification.md      # Pixel-exact C-Suite UI & color specification
 ├── powerbi/
 │   └── AeroPulse_AUH_Executive_Suite.pbix  # Full HD (1920x1080) C-Suite Power BI report
 ├── sql/
-│   ├── 01_ddl_star_schema.sql      # Relational DDL with PK/FK constraints & analytical indexes
-│   ├── 02_data_ingestion.sql       # Warehouse CSV ingestion & post-load audit script
-│   └── 03_executive_kpi_queries.sql # CTE & Window Function queries for YoY & Pareto reconciliation
+│   ├── 01_ddl_star_schema.sql          # Relational DDL with PK/FK constraints & analytical indexes
+│   ├── 02_data_ingestion.sql           # Warehouse CSV ingestion & post-load audit script
+│   └── 03_executive_kpi_queries.sql    # CTE & Window Function queries for YoY & Pareto reconciliation
 ├── src/
-│   ├── config.py                   # Locked Single Source of Truth benchmarks & fleet/route masters
-│   ├── generate_telemetry.py       # Pure-Python generator for the 4 Star Schema Dimension tables
-│   ├── etl_pipeline.py             # Deterministic calibration engine for 36,500 flight operations
-│   ├── uat_validation_suite.py     # Automated unittest suite verifying 100.00% KPI & FK parity
-│   └── build_sql_warehouse.py      # Automated SQLite warehouse builder & query runner
+│   ├── __init__.py                     # Package initializer
+│   ├── config.py                       # Locked Single Source of Truth benchmarks & fleet/route masters
+│   ├── generate_telemetry.py           # Pure-Python generator for the 4 Star Schema Dimension tables
+│   ├── etl_pipeline.py                 # Deterministic calibration engine for 36,500 flight operations
+│   ├── uat_validation_suite.py         # Automated unittest suite verifying 100.00% KPI & FK parity
+│   ├── build_sql_warehouse.py          # Automated SQLite warehouse builder & query runner
+│   └── export_web_payload.py           # Exports SQLite aggregations into docs/dashboard_data.js
+├── index.html                          # Zero-CDN interactive web dashboard (GitHub Pages)
+├── requirements.txt                    # Python environment specification
 └── README.md
 ```
 
@@ -87,7 +98,13 @@ aeropulse-auh-operations-bi/
    ```powershell
    python -m src.build_sql_warehouse
    ```
-4. **Explore Interactive Dashboard:** Open `powerbi/AeroPulse_AUH_Executive_Suite.pbix` in Power BI Desktop.
+4. **Refresh Live Web Dashboard Data Payload:**
+   ```powershell
+   python -m src.export_web_payload
+   ```
+5. **Explore Interactive Dashboards:**
+   * **Live Web Suite:** Open [**AeroPulse AUH Live BI Suite**](https://github.io) directly in any browser.
+   * **Power BI Desktop:** Open `powerbi/AeroPulse_AUH_Executive_Suite.pbix`.
 
 ---
 
