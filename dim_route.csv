@@ -1,0 +1,25 @@
+route_key,route_code,origin_iata,destination_iata,region_corridor,stage_length_km,terminal_pier
+1,AUH-RUH,AUH,RUH,GCC and Middle East,805,Pier A
+2,AUH-JED,AUH,JED,GCC and Middle East,1610,Pier A
+3,AUH-KWI,AUH,KWI,GCC and Middle East,850,Pier A
+4,AUH-DOH,AUH,DOH,GCC and Middle East,320,Pier A
+5,AUH-BAH,AUH,BAH,GCC and Middle East,445,Pier A
+6,AUH-MCT,AUH,MCT,GCC and Middle East,380,Pier A
+7,AUH-AMM,AUH,AMM,GCC and Middle East,2005,Pier A
+8,AUH-CAI,AUH,CAI,GCC and Middle East,2380,Pier B
+9,AUH-BOM,AUH,BOM,Indian Subcontinent,1970,Pier B
+10,AUH-DEL,AUH,DEL,Indian Subcontinent,2315,Pier B
+11,AUH-BLR,AUH,BLR,Indian Subcontinent,2710,Pier B
+12,AUH-COK,AUH,COK,Indian Subcontinent,2790,Pier B
+13,AUH-ISB,AUH,ISB,Indian Subcontinent,2050,Pier B
+14,AUH-KHI,AUH,KHI,Indian Subcontinent,1255,Pier B
+15,AUH-LHR,AUH,LHR,Europe,5515,Pier C
+16,AUH-CDG,AUH,CDG,Europe,5250,Pier C
+17,AUH-FRA,AUH,FRA,Europe,4850,Pier C
+18,AUH-AMS,AUH,AMS,Europe,5165,Pier C
+19,AUH-FCO,AUH,FCO,Europe,4340,Pier C
+20,AUH-JFK,AUH,JFK,North America,11020,Pier D
+21,AUH-ORD,AUH,ORD,North America,11695,Pier D
+22,AUH-YYZ,AUH,YYZ,North America,11120,Pier D
+23,AUH-SIN,AUH,SIN,Asia Pacific,5880,Pier D
+24,AUH-SYD,AUH,SYD,Asia Pacific,12075,Pier D

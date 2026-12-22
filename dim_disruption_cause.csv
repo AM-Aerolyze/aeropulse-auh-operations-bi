@@ -1,0 +1,9 @@
+cause_key,iata_delay_code,cause_category,is_controllable
+1,00,No Delay,False
+2,31,Ground Turnaround,True
+3,11,Guest and Baggage,True
+4,61,Crew and Duty Positioning,True
+5,41,Technical and MRO,True
+6,93,Reactionary Inbound,True
+7,71,External ATC and Weather,False
+8,85,Immigration and Customs,False

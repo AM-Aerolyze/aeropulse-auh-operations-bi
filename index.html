@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroPulse AUH: Hub Operations & Guest Recovery BI Suite</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --navy: #002366;
+      --slate: #334155;
+      --emerald: #0F766E;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #000000;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: var(--navy); color: #FFFFFF; padding: 16px 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    header h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.2px; }
+    header p { font-size: 12px; color: #CBD5E1; margin-top: 3px; }
+    .slicers { display: flex; gap: 12px; flex-wrap: wrap; }
+    .slicer-box { display: flex; flex-direction: column; gap: 4px; }
+    .slicer-box label { font-size: 11px; font-weight: 600; color: #FFFFFF; }
+    .slicer-box select {
+      background: #FFFFFF; color: #000000; border: none; border-radius: 4px;
+      padding: 6px 10px; font-size: 12px; min-width: 135px; cursor: pointer;
+    }
+    main { max-width: 1600px; margin: 18px auto; padding: 0 24px 24px; display: grid; gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 16px 20px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    .kpi-val { font-size: 28px; font-weight: 700; color: var(--text); }
+    .row-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .chart-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+    .chart-wrap { position: relative; height: 260px; width: 100%; }
+    .table-wrap { max-height: 270px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th {
+      background: var(--navy); color: #FFFFFF; text-align: right; padding: 8px 10px;
+      position: sticky; top: 0; font-weight: 600;
+    }
+    thead th:first-child { text-align: left; }
+    tbody td { padding: 7px 10px; border-bottom: 1px solid #E2E8F0; text-align: right; }
+    tbody td:first-child { text-align: left; }
+    tr.pier-row { background: #F8FAFC; font-weight: 600; cursor: pointer; }
+    tr.corridor-row td:first-child { padding-left: 24px; color: var(--slate); }
+    tfoot td {
+      background: #F1F5F9; font-weight: 700; padding: 8px 10px; text-align: right;
+      position: sticky; bottom: 0; border-top: 2px solid var(--navy);
+    }
+    tfoot td:first-child { text-align: left; }
+    @media (max-width: 1100px) { .kpi-grid, .row-2, .row-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<script src="https://jsdelivr.net"></script>
+<body>
+  <header>
+    <div>
+      <h1>AeroPulse AUH: Hub Operations and Guest Recovery BI Suite</h1>
+      <p>Zayed International Airport (AUH) | Turnaround Velocity, Controllable Delay Governance and IRROPS Cost Avoidance</p>
+    </div>
+    <div class="slicers">
+      <div class="slicer-box">
+        <label for="fYear">Fiscal Year</label>
+        <select id="fYear"><option value="All">All</option></select>
+      </div>
+      <div class="slicer-box">
+        <label for="fPier">Terminal Pier</label>
+        <select id="fPier"><option value="All">All</option></select>
+      </div>
+      <div class="slicer-box">
+        <label for="fFleet">Fleet Category</label>
+        <select id="fFleet"><option value="All">All</option></select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="card"><div class="kpi-label">OTP D15 %</div><div class="kpi-val" id="kOtp">--</div></div>
+      <div class="card"><div class="kpi-label">Avg Turnaround Variance (Mins)</div><div class="kpi-val" id="kTurn">--</div></div>
+      <div class="card"><div class="kpi-label">Mitigated Cost Avoidance (AED)</div><div class="kpi-val" id="kSav">--</div></div>
+      <div class="card"><div class="kpi-label">Guest Recovery SLA Compliance %</div><div class="kpi-val" id="kSla">--</div></div>
+    </section>
+
+    <section class="row-2">
+      <div class="card">
+        <div class="chart-title">Monthly Mitigated Cost Avoidance (AED) and Hub OTP D15 % Trend</div>
+        <div class="chart-wrap" id="cTrend"></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Delay Minutes by IATA Cause and Governance Scope</div>
+        <div class="chart-wrap" id="cPareto"></div>
+      </div>
+    </section>
+
+    <section class="row-3">
+      <div class="card">
+        <div class="chart-title">AUH Terminal Pier and Regional Corridor Performance Matrix</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Terminal Pier</th>
+                <th>Total Departures</th>
+                <th>OTP D15 %</th>
+                <th>Turnaround Var (Mins)</th>
+                <th>Mitigated Cost Avoidance (AED)</th>
+              </tr>
+            </thead>
+            <tbody id="mBody"></tbody>
+            <tfoot id="mFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Guest Recovery SLA % and Disrupted Guests by Fleet Type</div>
+        <div class="chart-wrap" id="cFleet"></div>
+      </div>
+    </section>
+  </main>
+  <script src="docs/dashboard_data.js"></script>
+  <script>
+    const raw = window.AEROPULSE_DATA || [];
+    const el = id => document.getElementById(id);
+    const fmtNum = n => Math.round(n).toLocaleString("en-US");
+    const fmtAed = n => "AED " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function initFilters() {
+      [...new Set(raw.map(r => r.year))].sort().forEach(v => el("fYear").add(new Option(v, v)));
+      [...new Set(raw.map(r => r.pier))].sort().forEach(v => el("fPier").add(new Option(v, v)));
+      [...new Set(raw.map(r => r.fleet))].sort().forEach(v => el("fFleet").add(new Option(v, v)));
+      ["fYear", "fPier", "fFleet"].forEach(id => el(id).addEventListener("change", render));
+    }
+
+    function drawComboSvg(container, labels, bars, line, barColor, lineColor, barFmt, lineMin, lineMax) {
+      const W = 760, H = 250, pL = 58, pR = 46, pT = 26, pB = 34;
+      const plotW = W - pL - pR, plotH = H - pT - pB;
+      const maxBar = Math.max(...bars, 1) * 1.15;
+      const step = plotW / Math.max(labels.length, 1);
+      const barW = Math.max(8, step * 0.58);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;">`;
+      for (let i = 0; i <= 4; i++) {
+        const y = pT + (plotH * i) / 4;
+        const bVal = maxBar * (1 - i / 4);
+        const lVal = lineMax - ((lineMax - lineMin) * i) / 4;
+        svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>`;
+        svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B">${barFmt(bVal)}</text>`;
+        svg += `<text x="${W - pR + 6}" y="${y + 4}" text-anchor="start" font-size="10" fill="#0F766E">${lVal.toFixed(0)}%</text>`;
+      }
+
+      let pts = [];
+      labels.forEach((lbl, idx) => {
+        const cx = pL + step * idx + step / 2;
+        const bH = (bars[idx] / maxBar) * plotH;
+        const bY = pT + plotH - bH;
+        svg += `<rect x="${cx - barW / 2}" y="${bY}" width="${barW}" height="${bH}" fill="${barColor}" rx="2"/>`;
+        const lNorm = Math.max(0, Math.min(1, (line[idx] - lineMin) / (lineMax - lineMin)));
+        const lY = pT + plotH - lNorm * plotH;
+        pts.push(`${cx},${lY}`);
+        if (labels.length <= 12 || idx % 2 === 0) {
+          svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="#334155">${lbl}</text>`;
+        }
+      });
+
+      if (pts.length) {
+        svg += `<polyline fill="none" stroke="${lineColor}" stroke-width="2.5" points="${pts.join(" ")}"/>`;
+        pts.forEach((pt, idx) => {
+          const [cx, cy] = pt.split(",");
+          svg += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${lineColor}"/>`;
+          if (labels.length <= 10) {
+            svg += `<text x="${cx}" y="${Number(cy) - 7}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#000">${(bars[idx] / 1000).toFixed(0)}K</text>`;
+          }
+        });
+      }
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function drawParetoSvg(container, items) {
+      const W = 540, H = 250, pL = 175, pR = 48, pT = 22, pB = 18;
+      const plotW = W - pL - pR, plotH = H - pT - pB;
+      const maxVal = Math.max(...items.map(d => d.mins), 1) * 1.15;
+      const rowH = plotH / Math.max(items.length, 1);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;">`;
+      svg += `<rect x="${pL}" y="4" width="10" height="10" fill="#002366"/><text x="${pL + 15}" y="13" font-size="10" fill="#334155">Controllable</text>`;
+      svg += `<rect x="${pL + 95}" y="4" width="10" height="10" fill="#94A3B8"/><text x="${pL + 110}" y="13" font-size="10" fill="#334155">External</text>`;
+
+      items.forEach((d, i) => {
+        const y = pT + i * rowH + rowH * 0.18;
+        const h = rowH * 0.64;
+        const w = (d.mins / maxVal) * plotW;
+        const color = d.ctrl === 1 ? "#002366" : "#94A3B8";
+        svg += `<text x="${pL - 8}" y="${y + h * 0.72}" text-anchor="end" font-size="10.5" fill="#000">${d.cause}</text>`;
+        svg += `<rect x="${pL}" y="${y}" width="${w}" height="${h}" fill="${color}" rx="2"/>`;
+        svg += `<text x="${pL + w + 6}" y="${y + h * 0.72}" font-size="10" font-weight="600" fill="#000">${Math.round(d.mins / 1000)}K</text>`;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function render() {
+      const fy = el("fYear").value, fp = el("fPier").value, ff = el("fFleet").value;
+      const rows = raw.filter(r =>
+        (fy === "All" || String(r.year) === fy) &&
+        (fp === "All" || r.pier === fp) &&
+        (ff === "All" || r.fleet === ff)
+      );
+
+      let dep = 0, otp = 0, turn = 0, sav = 0, disp = 0, sla = 0;
+      rows.forEach(r => {
+        dep += r.departures; otp += r.otp_flights; turn += r.turn_var_sum;
+        sav += r.savings_aed; disp += r.disrupted_flights; sla += r.sla_met_flights;
+      });
+
+      el("kOtp").textContent = dep ? ((otp / dep) * 100).toFixed(2) + "%" : "0.00%";
+      const avgT = dep ? turn / dep : 0;
+      el("kTurn").textContent = (avgT >= 0 ? "+" : "") + avgT.toFixed(2) + " mins";
+      el("kSav").textContent = "AED " + (sav / 1e6).toFixed(2) + "M";
+      el("kSla").textContent = disp ? ((sla / disp) * 100).toFixed(2) + "%" : "0.00%";
+
+      const mMap = {};
+      rows.forEach(r => {
+        if (!mMap[r.year_month]) mMap[r.year_month] = { dep: 0, otp: 0, sav: 0 };
+        mMap[r.year_month].dep += r.departures;
+        mMap[r.year_month].otp += r.otp_flights;
+        mMap[r.year_month].sav += r.savings_aed;
+      });
+      const months = Object.keys(mMap).sort();
+      drawComboSvg(
+        el("cTrend"), months,
+        months.map(m => mMap[m].sav),
+        months.map(m => (mMap[m].otp / mMap[m].dep) * 100),
+        "#002366", "#0F766E", v => "AED " + (v / 1e6).toFixed(1) + "M", 45, 102
+      );
+
+      const cMap = {};
+      rows.filter(r => r.cause !== "No Delay").forEach(r => {
+        if (!cMap[r.cause]) cMap[r.cause] = { cause: r.cause, mins: 0, ctrl: r.controllable };
+        cMap[r.cause].mins += r.delay_mins;
+      });
+      drawParetoSvg(el("cPareto"), Object.values(cMap).sort((a, b) => b.mins - a.mins));
+
+      const pMap = {};
+      rows.forEach(r => {
+        if (!pMap[r.pier]) pMap[r.pier] = { dep: 0, otp: 0, turn: 0, sav: 0, corr: {} };
+        const p = pMap[r.pier];
+        p.dep += r.departures; p.otp += r.otp_flights; p.turn += r.turn_var_sum; p.sav += r.savings_aed;
+        if (!p.corr[r.corridor]) p.corr[r.corridor] = { dep: 0, otp: 0, turn: 0, sav: 0 };
+        const c = p.corr[r.corridor];
+        c.dep += r.departures; c.otp += r.otp_flights; c.turn += r.turn_var_sum; c.sav += r.savings_aed;
+      });
+
+      let bodyHtml = "";
+      Object.keys(pMap).sort().forEach(pier => {
+        const p = pMap[pier], pTurn = p.turn / p.dep;
+        bodyHtml += `<tr class="pier-row"><td>${pier}</td><td>${fmtNum(p.dep)}</td><td>${((p.otp / p.dep) * 100).toFixed(2)}%</td><td>${(pTurn >= 0 ? "+" : "") + pTurn.toFixed(2)} mins</td><td>${fmtAed(p.sav)}</td></tr>`;
+        Object.keys(p.corr).sort().forEach(corr => {
+          const c = p.corr[corr], cTurn = c.turn / c.dep;
+          bodyHtml += `<tr class="corridor-row"><td>${corr}</td><td>${fmtNum(c.dep)}</td><td>${((c.otp / c.dep) * 100).toFixed(2)}%</td><td>${(cTurn >= 0 ? "+" : "") + cTurn.toFixed(2)} mins</td><td>${fmtAed(c.sav)}</td></tr>`;
+        });
+      });
+      el("mBody").innerHTML = bodyHtml;
+      el("mFoot").innerHTML = dep ? `<tr><td>Total</td><td>${fmtNum(dep)}</td><td>${((otp / dep) * 100).toFixed(2)}%</td><td>${(avgT >= 0 ? "+" : "") + avgT.toFixed(2)} mins</td><td>${fmtAed(sav)}</td></tr>` : "";
+
+      const fMap = {};
+      rows.forEach(r => {
+        if (!fMap[r.aircraft]) fMap[r.aircraft] = { guests: 0, disp: 0, sla: 0 };
+        fMap[r.aircraft].guests += r.impacted_guests;
+        fMap[r.aircraft].disp += r.disrupted_flights;
+        fMap[r.aircraft].sla += r.sla_met_flights;
+      });
+      const fleets = Object.keys(fMap).sort((a, b) => fMap[b].guests - fMap[a].guests);
+      drawComboSvg(
+        el("cFleet"), fleets,
+        fleets.map(f => fMap[f].guests),
+        fleets.map(f => fMap[f].disp ? (fMap[f].sla / fMap[f].disp) * 100 : 0),
+        "#334155", "#0F766E", v => Math.round(v / 1000) + "K", 70, 100
+      );
+    }
+
+    initFilters();
+    render();
+  </script>
+</body>
+</html>
