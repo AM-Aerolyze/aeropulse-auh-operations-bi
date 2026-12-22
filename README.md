@@ -2,7 +2,7 @@
 
 An end-to-end **Aviation Hub Operations & Irregular Operations (IRROPS) Business Intelligence Suite** modeled for **Zayed International Airport (AUH)**. Built with a zero-dependency Python ETL engine, an ANSI-compliant relational SQLite Star Schema warehouse, automated UAT reconciliation, an executive Full HD (`1920 x 1080`) Power BI dashboard, and a live interactive GitHub Pages web suite.
 
-> **Live Interactive Web Dashboard:** [**Click Here to Launch AeroPulse AUH Live BI Suite**](https://github.io) *(Interactive Fiscal Year, Terminal Pier & Fleet Category slicers powered by `aeropulse_auh.db`)*
+> **Live Interactive Web Dashboard:** [**Click Here to Launch AeroPulse AUH Live BI Suite**](https://am-aerolyze.github.io/aeropulse-auh-operations-bi/) *(Interactive Fiscal Year, Terminal Pier & Fleet Category slicers powered by `aeropulse_auh.db`)*
 
 ![AeroPulse AUH Executive Dashboard Preview](docs/dashboard_preview.png)
 
@@ -103,7 +103,7 @@ aeropulse-auh-operations-bi/
    python -m src.export_web_payload
    ```
 5. **Explore Interactive Dashboards:**
-   * **Live Web Suite:** Open [**AeroPulse AUH Live BI Suite**](https://github.io) directly in any browser.
+   * **Live Web Suite:** Open [**AeroPulse AUH Live BI Suite**](https://am-aerolyze.github.io/aeropulse-auh-operations-bi/) directly in any browser.
    * **Power BI Desktop:** Open `powerbi/AeroPulse_AUH_Executive_Suite.pbix`.
 
 ---
